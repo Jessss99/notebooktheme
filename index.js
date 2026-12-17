@@ -12,6 +12,12 @@ const TYPO = [
     ['pad', '양옆 여백', 2, 40, 1, 8, 'px', (v) => `${v}px`],
     ['gap', '문단 간격', 0, 2, 0.25, 0, '', (v) => `${v}줄`],
 ];
+// 입력창 자리: 폰 앱마다 화면 가장자리·스와이프바가 달라서 직접 맞춰요
+const FORM = [
+    ['fx', '양옆 띄우기', 0, 40, 1, 12, 'px', (v) => `${v}px`],
+    ['fb', '아래 띄우기', -20, 60, 1, 7, 'px', (v) => `${v}px`],
+];
+const SLIDERS = [...TYPO, ...FORM];
 const settings = () => {
     const s = (extension_settings[KEY] ||= {});
     if (s.enabled === undefined) s.enabled = true;
@@ -19,7 +25,7 @@ const settings = () => {
     if (s.num === undefined) s.num = true;
     if (s.night === undefined) s.night = false;
     if (!['serif', 'sans'].includes(s.font)) s.font = 'serif';
-    for (const [k, , min, max, , def] of TYPO) {
+    for (const [k, , min, max, , def] of SLIDERS) {
         const v = Number(s[k]);
         s[k] = Number.isFinite(v) ? Math.min(max, Math.max(min, v)) : def;
     }
@@ -72,7 +78,7 @@ function watchPlaceholder() {
 function applyTypo() {
     const s = settings();
     const st = document.body.style;
-    for (const [k, , , , , , unit] of TYPO) st.setProperty(`--nbk-${k}`, `${s[k]}${unit}`);
+    for (const [k, , , , , , unit] of SLIDERS) st.setProperty(`--nbk-${k}`, `${s[k]}${unit}`);
 }
 
 function apply() {
@@ -109,7 +115,9 @@ function settingsPanel() {
             <div class="nbk-sub">글자</div>
             <div class="nbk-row"><span>글꼴</span><select class="text_pole" data-k="font" style="flex:1"><option value="serif">명조 (Noto Serif KR)</option><option value="sans">고딕</option></select></div>
             ${TYPO.map(([k, label, min, max, step]) => `<div class="nbk-row"><span>${label}</span><input type="range" data-t="${k}" min="${min}" max="${max}" step="${step}"><output data-o="${k}"></output></div>`).join('')}
-            <div style="text-align:right;margin-top:6px"><div class="menu_button" id="nbk-diag" style="display:inline-block;font-size:12px;padding:3px 12px">입력창 진단</div> <div class="menu_button" id="nbk-reset" style="display:inline-block;font-size:12px;padding:3px 12px">기본값</div></div>
+            <div class="nbk-sub">입력창 자리 (양옆 버튼이 잘리거나 아래가 가려지면)</div>
+            ${FORM.map(([k, label, min, max, step]) => `<div class="nbk-row"><span>${label}</span><input type="range" data-t="${k}" min="${min}" max="${max}" step="${step}"><output data-o="${k}"></output></div>`).join('')}
+            <div style="text-align:right;margin-top:6px"><div class="menu_button" id="nbk-diag" style="display:inline-block;width:auto;white-space:nowrap;font-size:12px;padding:3px 12px">입력창 진단</div> <div class="menu_button" id="nbk-reset" style="display:inline-block;width:auto;white-space:nowrap;font-size:12px;padding:3px 12px">기본값</div></div>
         </div></div>`;
     host.append(box);
 
@@ -129,12 +137,12 @@ function settingsPanel() {
     });
     const show = () => {
         const cur = settings();
-        for (const [k, , , , , , , fmt] of TYPO) {
+        for (const [k, , , , , , , fmt] of SLIDERS) {
             box.querySelector(`[data-t="${k}"]`).value = String(cur[k]);
             box.querySelector(`[data-o="${k}"]`).textContent = fmt(cur[k]);
         }
     };
-    for (const [k, , , , , , , fmt] of TYPO) {
+    for (const [k, , , , , , , fmt] of SLIDERS) {
         const el = box.querySelector(`[data-t="${k}"]`);
         el.addEventListener('input', () => {
             settings()[k] = Number(el.value);
@@ -146,7 +154,7 @@ function settingsPanel() {
     box.querySelector('#nbk-diag').addEventListener('click', showDiag);
     box.querySelector('#nbk-reset').addEventListener('click', () => {
         const cur = settings();
-        for (const [k, , , , , def] of TYPO) cur[k] = def;
+        for (const [k, , , , , def] of SLIDERS) cur[k] = def;
         show();
         save();
     });

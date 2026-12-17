@@ -2566,7 +2566,7 @@ body.nbk #form_sheld {
     background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, .045) 0 1px, transparent 1px 3px), repeating-linear-gradient(0deg, rgba(0, 0, 0, .03) 0 1px, transparent 1px 3px) !important;
     border: 0 !important; box-shadow: 0 -1px 0 rgba(0, 0, 0, .06) !important; padding: 0 !important; margin: 0 !important;
 }
-body.nbk #send_form { background: transparent !important; border: 0 !important; border-radius: 0 !important; backdrop-filter: none !important; box-shadow: none !important; padding: 6px 6px 7px !important; }
+body.nbk #send_form { background: transparent !important; border: 0 !important; border-radius: 0 !important; backdrop-filter: none !important; box-shadow: none !important; padding: 6px var(--nbk-fx, 12px) max(0px, var(--nbk-fb, 7px)) !important; margin-bottom: min(0px, var(--nbk-fb, 7px)) !important; }
 body.nbk #nonQRFormItems { align-items: center !important; gap: 4px; }
 /* 양옆 버튼 칸은 줄어들거나 다음 줄로 넘어가지 않게. 입력칸이 남은 폭만 써요 (예전엔 긴 글·안내 문구가 버튼을 밀어내서 클립이 사라지고 ☰가 잘렸어요) */
 body.nbk #leftSendForm, body.nbk #rightSendForm { flex: none !important; flex-wrap: nowrap !important; }

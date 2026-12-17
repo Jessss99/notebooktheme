@@ -109,7 +109,7 @@ function settingsPanel() {
             <div class="nbk-sub">글자</div>
             <div class="nbk-row"><span>글꼴</span><select class="text_pole" data-k="font" style="flex:1"><option value="serif">명조 (Noto Serif KR)</option><option value="sans">고딕</option></select></div>
             ${TYPO.map(([k, label, min, max, step]) => `<div class="nbk-row"><span>${label}</span><input type="range" data-t="${k}" min="${min}" max="${max}" step="${step}"><output data-o="${k}"></output></div>`).join('')}
-            <div style="text-align:right;margin-top:6px"><div class="menu_button" id="nbk-reset" style="display:inline-block;font-size:12px;padding:3px 12px">기본값</div></div>
+            <div style="text-align:right;margin-top:6px"><div class="menu_button" id="nbk-diag" style="display:inline-block;font-size:12px;padding:3px 12px">입력창 진단</div> <div class="menu_button" id="nbk-reset" style="display:inline-block;font-size:12px;padding:3px 12px">기본값</div></div>
         </div></div>`;
     host.append(box);
 
@@ -143,6 +143,7 @@ function settingsPanel() {
         });
         el.addEventListener('change', save);
     }
+    box.querySelector('#nbk-diag').addEventListener('click', showDiag);
     box.querySelector('#nbk-reset').addEventListener('click', () => {
         const cur = settings();
         for (const [k, , , , , def] of TYPO) cur[k] = def;
@@ -150,6 +151,32 @@ function settingsPanel() {
         save();
     });
     show();
+}
+
+/* 입력창이 폰에서 어떻게 잡혔는지 숫자로 보여 줘요 (캡처해서 보내면 원인을 찾을 수 있게) */
+function showDiag() {
+    const r = (n) => Math.round(n);
+    const ids = ['form_sheld', 'send_form', 'qr--bar', 'nonQRFormItems', 'leftSendForm', 'options_button', 'extensionsMenuButton', 'send_textarea', 'rightSendForm', 'send_but', 'mes_stop'];
+    const lines = [
+        `UA ${navigator.userAgent.replace(/^Mozilla\/5\.0 /, '').slice(0, 150)}`,
+        `화면 ${innerWidth}×${innerHeight} vv ${r(visualViewport?.width ?? 0)}×${r(visualViewport?.height ?? 0)} dpr ${devicePixelRatio} html ${document.documentElement.clientWidth}`,
+        `지원 field-sizing:${CSS.supports('field-sizing', 'content') ? 'O' : 'X'} :has:${CSS.supports('selector(:has(a))') ? 'O' : 'X'} dvh:${CSS.supports('height', '1dvh') ? 'O' : 'X'}`,
+    ];
+    for (const id of ids) {
+        const el = document.getElementById(id);
+        if (!el) { lines.push(`${id}: 없음`); continue; }
+        const b = el.getBoundingClientRect(), c = getComputedStyle(el);
+        lines.push(`${id}: x ${r(b.left)}~${r(b.right)} y ${r(b.top)}~${r(b.bottom)} ${c.display} p[${c.padding}] m[${c.margin}]${id === 'send_textarea' ? ` h ${el.style.height || '-'} sh ${el.scrollHeight} lh ${c.lineHeight}` : ''}`);
+    }
+    const left = document.getElementById('leftSendForm');
+    if (left) lines.push(`왼쪽 칸: ${[...left.children].map((e) => `${e.id || e.className.split(' ')[0]}(${getComputedStyle(e).display})`).join(', ')}`);
+    const fs = document.getElementById('form_sheld');
+    if (fs) lines.push(`form_sheld 바깥: ${[...fs.parentElement.children].map((e) => e.id || e.tagName).join(', ')}`);
+    const pre = document.createElement('pre');
+    pre.style.cssText = 'white-space:pre-wrap;word-break:break-all;font-size:10px;line-height:1.35;text-align:left;margin:0';
+    pre.textContent = lines.join('\n');
+    const { callGenericPopup, POPUP_TYPE } = SillyTavern.getContext();
+    callGenericPopup(pre, POPUP_TYPE.TEXT, '', { wide: true });
 }
 
 jQuery(() => {

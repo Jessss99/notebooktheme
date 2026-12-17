@@ -2568,6 +2568,11 @@ body.nbk #form_sheld {
 }
 body.nbk #send_form { background: transparent !important; border: 0 !important; border-radius: 0 !important; backdrop-filter: none !important; box-shadow: none !important; padding: 6px 6px 7px !important; }
 body.nbk #nonQRFormItems { align-items: center !important; gap: 4px; }
+/* 양옆 버튼 칸은 줄어들거나 다음 줄로 넘어가지 않게. 입력칸이 남은 폭만 써요 (예전엔 긴 글·안내 문구가 버튼을 밀어내서 클립이 사라지고 ☰가 잘렸어요) */
+body.nbk #leftSendForm, body.nbk #rightSendForm { flex: none !important; flex-wrap: nowrap !important; }
+body.nbk #send_form #send_textarea { flex: 1 1 0 !important; min-width: 0 !important; width: 0; }
+/* 빈 입력칸은 한 줄 높이로 (옛 웹뷰는 빈 칸을 두 줄 높이로 잡아서 아래에 여백이 생겼어요) */
+body.nbk #send_form #send_textarea:placeholder-shown { height: 30px !important; min-height: 30px !important; }
 body.nbk #send_form #send_textarea {
     background: var(--nbk-paper) !important; color: var(--nbk-ink) !important; border: 0 !important; border-radius: 3px !important;
     font-size: 14px !important; line-height: 1.45 !important; padding: 5px 9px !important; margin: 0 !important;
@@ -2684,3 +2689,9 @@ body.nbk #completion_prompt_manager #completion_prompt_manager_list .completion_
 body.nbk #completion_prompt_manager #completion_prompt_manager_list .completion_prompt_manager_prompt_disabled .completion_prompt_manager_prompt_name :is(img, span[class*="icon"], .fa-solid, .fa-regular) { opacity: .6 !important; }
 body.nbk #completion_prompt_manager #completion_prompt_manager_list .completion_prompt_manager_prompt:not(.completion_prompt_manager_prompt_disabled) .prompt-manager-toggle-action { color: var(--nbk-accent) !important; }
 body.nbk #completion_prompt_manager #completion_prompt_manager_list .completion_prompt_manager_prompt_disabled .prompt-manager-toggle-action { color: var(--nbk-sub) !important; }
+
+/* 빠른 답장(QR) 버튼: 많아도 한 줄만, 나머지는 옆으로 밀어서 봐요 */
+body.nbk #qr--bar { justify-content: flex-start !important; overflow-x: auto !important; overflow-y: hidden !important; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+body.nbk #qr--bar::-webkit-scrollbar { display: none; }
+body.nbk #qr--bar > .qr--buttons { flex-wrap: nowrap !important; justify-content: flex-start !important; width: max-content !important; min-width: 100%; flex: none !important; }
+body.nbk #qr--bar > .qr--buttons .qr--button { flex: none !important; white-space: nowrap !important; }

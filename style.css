@@ -2573,7 +2573,9 @@ body.nbk #send_form #send_textarea {
     font-size: 14px !important; line-height: 1.45 !important; padding: 5px 9px !important; margin: 0 !important;
     min-height: 30px !important; height: 30px; box-shadow: none !important;
 }
-body.nbk #send_form #send_textarea::placeholder { color: var(--nbk-label) !important; opacity: .85; }
+body.nbk #send_form #send_textarea::placeholder { color: var(--nbk-label) !important; opacity: .85; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* 실리는 진행 막대 자리로 입력칸 위쪽을 잘라 둬요. 막대는 이 테마에서 안 쓰니 자르지 않게 */
+body.nbk #send_form #send_textarea { clip-path: none !important; box-sizing: border-box !important; }
 body.nbk #leftSendForm > div, body.nbk #rightSendForm > div:not(.mes_stop), body.nbk #send_form .mes_stop {
     color: var(--nbk-tape-ink) !important; opacity: .75 !important; width: calc(var(--bottomFormIconSize) + 12px) !important; height: 30px !important;
 }
@@ -2671,3 +2673,14 @@ body.nbk .tag { background-color: var(--nbk-fill) !important; border-color: var(
 #nbk-settings .nbk-row output { width: 44px; text-align: right; font-size: 11px; opacity: .7; }
 #nbk-settings #nbk-reset { display: inline-flex !important; width: auto !important; white-space: nowrap; }
 #nbk-settings .nbk-sub { font-size: 12px; color: var(--nbk-head, inherit); border-bottom: 1px solid var(--nbk-border2, currentColor); margin: 10px 0 4px; padding-bottom: 2px; }
+
+/* 프롬프트 토글 목록(AI 응답 설정): 실리 기본은 꺼진 토글을 흰색 반투명으로 칠해서 종이 위에선 안 보여요.
+   꺼진 토글은 연하게, 그래도 이름은 읽히게. */
+body.nbk #completion_prompt_manager .completion_prompt_manager_header,
+body.nbk #completion_prompt_manager .completion_prompt_manager_header * { color: var(--nbk-head) !important; text-shadow: none !important; }
+body.nbk #completion_prompt_manager #completion_prompt_manager_list li.completion_prompt_manager_prompt { border: 1px solid var(--nbk-border) !important; background: var(--nbk-field) !important; opacity: 1 !important; }
+body.nbk #completion_prompt_manager #completion_prompt_manager_list li.completion_prompt_manager_prompt.completion_prompt_manager_prompt_disabled { border: 1px dashed var(--nbk-border2) !important; background: transparent !important; }
+body.nbk #completion_prompt_manager #completion_prompt_manager_list .completion_prompt_manager_prompt_disabled :is(.completion_prompt_manager_prompt_name, .completion_prompt_manager_prompt_name .prompt-manager-inspect-action, .prompt_manager_prompt_tokens) { color: var(--nbk-label) !important; opacity: .8 !important; }
+body.nbk #completion_prompt_manager #completion_prompt_manager_list .completion_prompt_manager_prompt_disabled .completion_prompt_manager_prompt_name :is(img, span[class*="icon"], .fa-solid, .fa-regular) { opacity: .6 !important; }
+body.nbk #completion_prompt_manager #completion_prompt_manager_list .completion_prompt_manager_prompt:not(.completion_prompt_manager_prompt_disabled) .prompt-manager-toggle-action { color: var(--nbk-accent) !important; }
+body.nbk #completion_prompt_manager #completion_prompt_manager_list .completion_prompt_manager_prompt_disabled .prompt-manager-toggle-action { color: var(--nbk-sub) !important; }

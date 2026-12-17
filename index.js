@@ -45,6 +45,30 @@ function muteThemeCss(mute) {
     }
 }
 
+/* 입력창 안내 문구: 실리의 긴 도움말 문구는 폰 입력칸에서 잘려서, 켜져 있는 동안만 짧게 바꿔요. 연결 안 됨 같은 상태 문구는 그대로 둬요. */
+const SHORT_PH = '메시지 쓰기 · /? 도움말';
+function fitPlaceholder() {
+    const t = document.getElementById('send_textarea');
+    if (!t) return;
+    const on = document.body.classList.contains('nbk');
+    const ph = t.getAttribute('placeholder') ?? '';
+    if (on && ph !== SHORT_PH && ph.includes('/?')) {
+        t.dataset.nbkPh = ph;
+        t.setAttribute('placeholder', SHORT_PH);
+    } else if (!on && ph === SHORT_PH && t.dataset.nbkPh) {
+        t.setAttribute('placeholder', t.dataset.nbkPh);
+        delete t.dataset.nbkPh;
+    }
+}
+let phWatch = null;
+function watchPlaceholder() {
+    const t = document.getElementById('send_textarea');
+    if (!t || phWatch) return fitPlaceholder();
+    phWatch = new MutationObserver(fitPlaceholder);
+    phWatch.observe(t, { attributes: true, attributeFilter: ['placeholder'] });
+    fitPlaceholder();
+}
+
 function applyTypo() {
     const s = settings();
     const st = document.body.style;
@@ -62,6 +86,7 @@ function apply() {
     flag('nbkNight', on && s.night);
     flag('nbkSans', on && s.font === 'sans');
     applyTypo();
+    watchPlaceholder();
 }
 
 const save = () => {

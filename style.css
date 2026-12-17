@@ -2569,7 +2569,8 @@ body.nbk #form_sheld {
 body.nbk #send_form { background: transparent !important; border: 0 !important; border-radius: 0 !important; backdrop-filter: none !important; box-shadow: none !important; padding: 6px var(--nbk-fx, 12px) max(0px, var(--nbk-fb, 7px)) !important; margin-bottom: min(0px, var(--nbk-fb, 7px)) !important; }
 body.nbk #nonQRFormItems { align-items: center !important; gap: 4px; }
 /* 양옆 버튼 칸은 줄어들거나 다음 줄로 넘어가지 않게. 입력칸이 남은 폭만 써요 (예전엔 긴 글·안내 문구가 버튼을 밀어내서 클립이 사라지고 ☰가 잘렸어요) */
-body.nbk #leftSendForm, body.nbk #rightSendForm { flex: none !important; flex-wrap: nowrap !important; }
+/* 실리는 폰에서 'Compact Input Area'가 꺼져 있으면 버튼 칸을 글자 하나 폭(1.15em)으로 줄이고 버튼을 세로로 쌓아요 → 한 줄 띠에서는 ☰가 반만 보이고 클립이 사라져서, 늘 한 줄로 */
+body.nbk #leftSendForm, body.nbk #rightSendForm { flex: none !important; flex-wrap: nowrap !important; width: auto !important; height: auto !important; }
 body.nbk #send_form #send_textarea { flex: 1 1 0 !important; min-width: 0 !important; width: 0; }
 /* 빈 입력칸은 한 줄 높이로 (옛 웹뷰는 빈 칸을 두 줄 높이로 잡아서 아래에 여백이 생겼어요) */
 body.nbk #send_form #send_textarea:placeholder-shown { height: 30px !important; min-height: 30px !important; }

@@ -93,6 +93,15 @@ function apply() {
     flag('nbkSans', on && s.font === 'sans');
     applyTypo();
     watchPlaceholder();
+    barColor(on);
+}
+
+/* 폰 맨 아래 시스템 줄 색: 앱이 페이지의 theme-color를 따르면 테이프 색으로 (안 따르는 앱도 있어요) */
+function barColor(on) {
+    let m = document.querySelector('meta[name="theme-color"]');
+    if (!m) { m = document.createElement('meta'); m.name = 'theme-color'; document.head.append(m); }
+    if (m.dataset.nbkOld === undefined) m.dataset.nbkOld = m.content || '';
+    m.content = on ? (getComputedStyle(document.body).getPropertyValue('--nbk-tape').trim() || '#7d8893') : m.dataset.nbkOld;
 }
 
 const save = () => {

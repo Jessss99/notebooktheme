@@ -1,0 +1,167 @@
+
+/* ══════ 공책 테마 · 미색 줄노트 ══════
+   body.nbk = 켜짐, body.nbk[data-nbk-night] = 밤 노트.
+   글자 조절(크기·자간·행간·양옆 여백·문단 간격)은 확장이 body에 --nbk-* 변수로 넣어요. */
+
+body.nbk {
+    --nbk-paper: #f3efe3; --nbk-ink: #39404a; --nbk-me: #6a7480; --nbk-sub: #b0a998; --nbk-label: #8f8878;
+    --nbk-rule: #dcdfe0; --nbk-margin: #e6c4bd; --nbk-panel: #f6f2e7; --nbk-field: #faf7ef; --nbk-fill: #ebe6d7; --nbk-hover: #e4ded0;
+    --nbk-border: #ddd6c4; --nbk-border2: #d1cab7; --nbk-head: #6a7480; --nbk-accent: #4f5f6a; --nbk-on-accent: #f3efe3;
+    --nbk-tape: #7d8893; --nbk-tape-ink: #f3efe3; --nbk-shadow: rgba(57, 64, 74, .10);
+    --nbk-fs: 15px; --nbk-ls: 0em; --nbk-lhr: 1.75; --nbk-pad: 8px; --nbk-gap: 0;
+    --nbk-lh: calc(var(--nbk-fs) * var(--nbk-lhr));
+    --nbk-font: "NBK Serif", "Noto Serif KR", "Noto Serif CJK KR", "Nanum Myeongjo", "AppleMyungjo", "Batang", serif;
+}
+body.nbk[data-nbk-sans] { --nbk-font: 'Pretendard', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; }
+body.nbk[data-nbk-night] {
+    --nbk-paper: #262a30; --nbk-ink: #d6d2c6; --nbk-me: #9fb0bf; --nbk-sub: #5f656d; --nbk-label: #7d838b;
+    --nbk-rule: #31363d; --nbk-margin: #4a3d3d; --nbk-panel: #2b3036; --nbk-field: #22262b; --nbk-fill: #2e3339; --nbk-hover: #353a41;
+    --nbk-border: #383d44; --nbk-border2: #424850; --nbk-head: #9fb0bf; --nbk-accent: #8fa2b3; --nbk-on-accent: #1f2328;
+    --nbk-tape: #3a434d; --nbk-tape-ink: #c9cdd2; --nbk-shadow: rgba(0, 0, 0, .35);
+}
+
+/* 바탕: 종이 + 왼쪽 분홍 여백선 */
+body.nbk { background: var(--nbk-paper) !important; }
+body.nbk #bg1, body.nbk #bg_custom { display: none !important; }
+body.nbk #sheld { background: var(--nbk-paper) !important; }
+body.nbk #chat {
+    background: linear-gradient(90deg, transparent var(--nbk-pad), var(--nbk-margin) var(--nbk-pad), var(--nbk-margin) calc(var(--nbk-pad) + 1px), transparent calc(var(--nbk-pad) + 1px)) !important;
+    border: 0 !important; box-shadow: none !important; backdrop-filter: none !important;
+    padding-left: calc(var(--nbk-pad) + 7px) !important; padding-right: var(--nbk-pad) !important; padding-top: 4px !important;
+}
+body.nbk #chat * { text-shadow: none !important; }
+
+/* 메시지: 말풍선·아바타 없이 줄노트에 이어서 */
+body.nbk #chat .mes { background: none !important; border: 0 !important; box-shadow: none !important; backdrop-filter: none !important; padding: 0 !important; margin: 0 !important; border-radius: 0 !important; flex-wrap: wrap; }
+body.nbk #chat .mes .mesAvatarWrapper { display: none !important; }
+body.nbk #chat .mes .mes_block { padding: 0 !important; min-width: 0; }
+body.nbk #sheld #chat .mes, body.nbk #sheld #chat .mes :is(.mes_block, .ch_name, .name_text, .mes_text, .mes_text p) { background-image: none; border-image: none !important; outline: 0 !important; }
+
+/* 공책 줄: 글줄마다 아래에 한 줄. 문단·이름줄·번호줄이 각자 자기 글줄에 맞춰 그어서, 글자 크기·행간을 바꿔도 안 어긋나요 */
+body.nbk #sheld #chat .mes .mes_text > *:not(hr),
+body.nbk #sheld #chat .mes .ch_name,
+body.nbk[data-nbk-num] #sheld #chat .mes::after {
+    background-image: linear-gradient(to bottom, transparent calc(var(--nbk-lh) - 1px), var(--nbk-rule) calc(var(--nbk-lh) - 1px)) !important;
+    background-size: 100% var(--nbk-lh) !important; background-repeat: repeat-y !important;
+}
+body.nbk #chat .mes .mes_text {
+    font-family: var(--nbk-font) !important; font-size: var(--nbk-fs) !important; line-height: var(--nbk-lh) !important; letter-spacing: var(--nbk-ls) !important;
+    color: var(--nbk-ink) !important; text-align: justify; word-break: keep-all; overflow-wrap: anywhere;
+    padding: 0 !important; margin: 0 !important; border: 0 !important;
+}
+body.nbk #chat .mes .mes_text * { line-height: inherit !important; }
+body.nbk #chat .mes .mes_text > * { margin: 0 0 calc(var(--nbk-lh) * var(--nbk-gap)) !important; }
+body.nbk #chat .mes .mes_text > *:last-child { margin-bottom: 0 !important; }
+body.nbk #chat .mes .mes_text p { text-indent: 0; }
+body.nbk #chat .mes .mes_text :is(q, u) { color: inherit !important; }
+body.nbk #chat .mes .mes_text :is(em, i) { color: inherit !important; opacity: .82; }
+body.nbk #chat .mes .mes_text blockquote { border-left: 2px solid var(--nbk-border2) !important; padding-left: .6em !important; }
+body.nbk #chat .mes .mes_text :is(code, pre) { background-color: var(--nbk-fill) !important; color: var(--nbk-ink) !important; }
+body.nbk #chat .mes .mes_text hr { border: 0 !important; border-top: 1px dashed var(--nbk-border2) !important; margin: calc(var(--nbk-lh) / 2 - 1px) 0 !important; }
+body.nbk #chat .mes[is_user="true"] .mes_text { color: var(--nbk-me) !important; }
+body.nbk #chat .mes[is_system="true"] .mes_text { opacity: .55; }
+
+/* 이름줄(이름·편집 버튼): 글줄 한 줄 높이에 작게 */
+body.nbk #chat .mes .ch_name { height: var(--nbk-lh); min-height: 0 !important; align-items: center; overflow: visible; margin: 0 !important; padding: 0 !important; }
+body.nbk #chat .mes .ch_name > * { min-height: 0 !important; }
+body.nbk #chat .mes .ch_name .name_text { color: var(--nbk-label) !important; font-size: 11px !important; font-weight: 400 !important; }
+body.nbk #chat .mes .ch_name :is(.timestamp, .mesIDDisplay, .mes_timer, .tokenCounterDisplay) { display: none !important; }
+body.nbk #chat .mes .mes_buttons, body.nbk #chat .mes .mes_buttons .mes_button, body.nbk #chat .mes .extraMesButtons .mes_button { color: var(--nbk-label) !important; font-size: 12px !important; }
+body.nbk #chat .swipe_left, body.nbk #chat .swipe_right, body.nbk #chat .swipes-counter { color: var(--nbk-label) !important; }
+body.nbk #chat .mes .mes_reasoning_details { color: var(--nbk-label) !important; }
+
+/* 메시지 번호: 맨 아래 가운데, 글줄 한 줄 차지 */
+body.nbk[data-nbk-num] #chat .mes::after {
+    content: "#" attr(mesid); flex: 0 0 100%; order: 99; display: block; text-align: center;
+    height: var(--nbk-lh); line-height: var(--nbk-lh); font: 10px/var(--nbk-lh) system-ui, sans-serif; color: var(--nbk-sub); letter-spacing: .5px;
+}
+
+/* 메시지 고치는 칸 */
+body.nbk #chat .edit_textarea { background: var(--nbk-field) !important; color: var(--nbk-ink) !important; font-family: var(--nbk-font) !important; font-size: var(--nbk-fs) !important; line-height: var(--nbk-lh) !important; border: 1px solid var(--nbk-border) !important; border-radius: 4px !important; }
+
+/* 아래 입력창 */
+body.nbk #form_sheld { background: var(--nbk-paper); border-top: 0; padding: 4px 5px 6px; margin: 0; }
+body.nbk #send_form { background: var(--nbk-fill) !important; border: 0 !important; border-radius: 8px !important; backdrop-filter: none !important; box-shadow: none !important; }
+body.nbk #send_form #send_textarea { color: var(--nbk-ink) !important; background: transparent !important; font-size: 14px !important; }
+body.nbk #send_form #send_textarea::placeholder { color: var(--nbk-label) !important; opacity: .8; }
+body.nbk #send_form :is(.fa-solid, .fa-regular, #send_but) { color: var(--nbk-label) !important; }
+
+/* 상단바 B · 제본 테이프: 흐린 남회색 천 띠, 작은 미색 아이콘 */
+body.nbk { --topBarIconSize: calc(var(--mainFontSize) * .95); --topBarBlockPadding: calc(var(--mainFontSize) * .85); }
+body.nbk #top-bar {
+    background-color: var(--nbk-tape) !important;
+    background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, .045) 0 1px, transparent 1px 3px), repeating-linear-gradient(0deg, rgba(0, 0, 0, .03) 0 1px, transparent 1px 3px) !important;
+    border: 0 !important; box-shadow: 0 1px 0 rgba(0, 0, 0, .06) !important; backdrop-filter: none !important;
+}
+body.nbk #top-settings-holder .drawer-icon { color: var(--nbk-tape-ink) !important; padding: 1px 2px; }
+body.nbk #top-settings-holder .drawer-icon.closedIcon { opacity: .72 !important; }
+body.nbk #top-settings-holder .drawer-icon.openIcon { opacity: 1 !important; }
+
+/* ══════ 실리 화면 전체 (설정 창·메뉴·확장 목록·캐릭터 목록·팝업) ══════
+   실리 테마 색 변수를 body에서 덮어써서, 어떤 실리 테마를 쓰고 있어도 공책 색으로 맞춰요. */
+body.nbk {
+    --SmartThemeBodyColor: var(--nbk-ink); --SmartThemeEmColor: var(--nbk-me); --SmartThemeUnderlineColor: var(--nbk-ink); --SmartThemeQuoteColor: var(--nbk-accent);
+    --SmartThemeBlurTintColor: var(--nbk-panel); --SmartThemeChatTintColor: transparent; --SmartThemeUserMesBlurTintColor: transparent; --SmartThemeBotMesBlurTintColor: transparent;
+    --SmartThemeShadowColor: transparent; --SmartThemeBorderColor: var(--nbk-border); --SmartThemeBlurStrength: 0px; --blurStrength: 0; --shadowWidth: 0;
+    --SmartThemeCheckboxTickColor: var(--nbk-accent);
+    --black30a: rgba(57, 64, 74, .06); --black50a: rgba(57, 64, 74, .10); --black70a: rgba(57, 64, 74, .16); --black90a: rgba(57, 64, 74, .22);
+    --white30a: rgba(255, 255, 255, .45); --white20a: rgba(255, 255, 255, .3); --white50a: rgba(255, 255, 255, .6);
+    --grey30a: rgba(57, 64, 74, .05); --grey5020a: rgba(57, 64, 74, .08);
+    --interactable-outline-color: var(--nbk-accent); --golden: #a07c3c; --active: #5f7d6a;
+    color: var(--SmartThemeBodyColor);
+}
+body.nbk[data-nbk-night] {
+    --black30a: rgba(0, 0, 0, .18); --black50a: rgba(0, 0, 0, .28); --black70a: rgba(0, 0, 0, .4); --black90a: rgba(0, 0, 0, .55);
+    --white30a: rgba(255, 255, 255, .06); --white20a: rgba(255, 255, 255, .04); --white50a: rgba(255, 255, 255, .1);
+    --grey30a: rgba(255, 255, 255, .04); --grey5020a: rgba(255, 255, 255, .06);
+}
+body.nbk * { text-shadow: none !important; }
+
+/* 창: 쪽지처럼 */
+body.nbk .drawer-content, body.nbk #right-nav-panel, body.nbk #left-nav-panel, body.nbk .popup, body.nbk dialog.popup {
+    background-color: var(--nbk-panel) !important; background-image: none !important; backdrop-filter: none !important;
+    border-color: var(--nbk-border) !important; box-shadow: 0 2px 10px var(--nbk-shadow) !important;
+}
+body.nbk dialog.popup::backdrop { background: rgba(57, 64, 74, .18) !important; backdrop-filter: none !important; }
+
+/* 소제목·접이식 칸: 밑줄 한 줄 / 점선 */
+body.nbk .standoutHeader, body.nbk #user-settings-block h4 {
+    background: none !important; border: 0 !important; border-bottom: 1px solid var(--nbk-border2) !important; border-radius: 0 !important;
+    color: var(--nbk-head) !important; font-size: 13px !important; font-weight: 500 !important;
+}
+body.nbk #extensions_settings .inline-drawer-toggle.inline-drawer-header,
+body.nbk #extensions_settings2 .inline-drawer-toggle.inline-drawer-header {
+    background: none !important; border: 0 !important; border-bottom: 1px dashed var(--nbk-border) !important; border-radius: 0 !important; color: var(--nbk-ink) !important;
+}
+body.nbk .inline-drawer-icon, body.nbk .inline-drawer-header .fa-solid { color: var(--nbk-label) !important; }
+
+/* 체크박스·슬라이더·입력칸·버튼 */
+body.nbk input[type="checkbox"] { background-color: var(--nbk-field) !important; border: 1px solid var(--nbk-border2) !important; outline: 0 !important; box-shadow: none !important; filter: none !important; border-radius: 3px; }
+body.nbk input[type="range"] { background-color: var(--nbk-border) !important; box-shadow: none !important; filter: none !important; }
+body.nbk input[type="range"]::-webkit-slider-thumb { background: var(--nbk-me) !important; border: 0 !important; box-shadow: none !important; }
+body.nbk input[type="range"]::-moz-range-thumb { background: var(--nbk-me) !important; border: 0 !important; box-shadow: none !important; }
+body.nbk .text_pole, body.nbk textarea.text_pole, body.nbk select.text_pole, body.nbk select, body.nbk input[type="text"], body.nbk input[type="number"], body.nbk input[type="search"], body.nbk textarea {
+    background-color: var(--nbk-field) !important; border: 1px solid var(--nbk-border) !important; color: var(--nbk-ink) !important;
+}
+body.nbk #send_form #send_textarea { border: 0 !important; }
+body.nbk .menu_button { background-color: var(--nbk-fill) !important; border: 1px solid var(--nbk-border2) !important; color: var(--nbk-ink) !important; filter: none !important; }
+body.nbk .menu_button:hover { background-color: var(--nbk-hover) !important; }
+body.nbk .popup .popup-button-ok, body.nbk .popup .menu_button_default { background-color: var(--nbk-accent) !important; color: var(--nbk-on-accent) !important; border-color: var(--nbk-accent) !important; }
+body.nbk a { color: var(--nbk-accent); }
+
+/* 캐릭터 목록: 한 줄에 한 명, 얇은 줄로 구분, 고른 건 살짝 진한 미색 */
+body.nbk #rm_print_characters_block .character_select, body.nbk #rm_print_characters_block .group_select {
+    background: none !important; border: 0 !important; border-bottom: 1px solid var(--nbk-border) !important; border-radius: 0 !important;
+}
+body.nbk #rm_print_characters_block :is(.character_select, .group_select):hover { background: var(--nbk-fill) !important; }
+body.nbk #rm_print_characters_block :is(.character_select, .group_select).is_fav { background: none !important; }
+body.nbk #rm_print_characters_block .ch_name { color: var(--nbk-ink) !important; }
+body.nbk #rm_print_characters_block :is(.ch_description, .character_version) { color: var(--nbk-label) !important; }
+body.nbk .tag { background-color: var(--nbk-fill) !important; border-color: var(--nbk-border) !important; color: var(--nbk-ink) !important; }
+
+/* 확장 설정 · 공책 테마 칸 */
+#nbk-settings .nbk-row { display: flex; align-items: center; gap: 8px; margin: 4px 0; font-size: 13px; }
+#nbk-settings .nbk-row > span:first-child { width: 64px; flex: none; }
+#nbk-settings .nbk-row input[type="range"] { flex: 1; }
+#nbk-settings .nbk-row output { width: 44px; text-align: right; font-size: 11px; opacity: .7; }
+#nbk-settings .nbk-sub { font-size: 12px; color: var(--nbk-head, inherit); border-bottom: 1px solid var(--nbk-border2, currentColor); margin: 10px 0 4px; padding-bottom: 2px; }

@@ -2713,3 +2713,50 @@ body.nbk[data-nbk-ilko].nbk-menu-open #nbk-titlebar > :not(.nbk-tb-more) { displ
 body.nbk[data-nbk-ilko]:not(.nbk-typing) #form_sheld { display: none !important; }
 body.nbk[data-nbk-ilko]:not(.nbk-typing) #nbk-pen { display: flex; }
 #nbk-pen { position: fixed; z-index: 3000; right: 12px; bottom: auto; /* 실리가 html에 transform을 걸어서 bottom 대신 화면 높이로 */ top: calc(100vh - 38px - env(safe-area-inset-bottom, 0px)); top: calc(100dvh - 38px - env(safe-area-inset-bottom, 0px)); width: 26px; height: 26px; border-radius: 50%; align-items: center; justify-content: center; background: var(--nbk-tape); color: var(--nbk-tape-ink); font-size: 10px; opacity: .78; box-shadow: 0 1px 2px rgba(0,0,0,.15); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+
+/* ══════════════ 매화 · 한지와 먹 ══════════════
+   body.nbk[data-nbk-skin="plum"]. 흰빛 회색 한지에 먹으로 그린 백매 가지(오른쪽 위)와 먼 산(아래).
+   줄노트 줄·여백선은 없애고, 메시지 사이엔 가는 선과 금빛 마름모, 이름 앞엔 붉은 낙관. */
+body.nbk[data-nbk-skin="plum"] {
+    --nbk-paper: #ecebe6; --nbk-ink: #26282b; --nbk-me: #3a3f47; --nbk-sub: #a9a8a2; --nbk-label: #6a6d72;
+    --nbk-rule: transparent; --nbk-margin: transparent; --nbk-panel: #f1f0ec; --nbk-field: #f6f5f1; --nbk-fill: #e6e5e0; --nbk-hover: #dfded8;
+    --nbk-border: #d3d1ca; --nbk-border2: #c4c1b8; --nbk-head: #5a5d62; --nbk-accent: #8a6d2f; --nbk-on-accent: #f6f5f1;
+    --nbk-tape: #e7e5df; --nbk-tape-ink: #4a4d52; --nbk-shadow: rgba(40, 42, 46, .10);
+    --nbk-gold: rgba(154, 122, 58, .55); --nbk-seal: #a8322a; --nbk-voice: #7a1f18;
+}
+body.nbk[data-nbk-skin="plum"], body.nbk[data-nbk-skin="plum"] #sheld {
+    background: url("img/hanji.webp") 0 0 / 256px repeat, var(--nbk-paper) !important;
+}
+body.nbk[data-nbk-skin="plum"] #sheld {
+    background: url("img/plum-branch.webp") right top / min(266px, 66%) auto no-repeat,
+                url("img/plum-mist.webp") center bottom / 100% auto no-repeat,
+                url("img/hanji.webp") 0 0 / 256px repeat, var(--nbk-paper) !important;
+}
+body.nbk[data-nbk-skin="plum"] #chat { background: transparent !important; padding-left: calc(var(--nbk-pad) + 4px) !important; }
+/* 위 띠: 종이 그대로, 아래에 가는 금빛 선 */
+body.nbk[data-nbk-skin="plum"] #top-bar { background: transparent !important; background-image: none !important; box-shadow: none !important; border-bottom: 1px solid var(--nbk-gold) !important; }
+body.nbk[data-nbk-skin="plum"] #top-settings-holder .drawer-icon { color: var(--nbk-tape-ink) !important; }
+/* 메시지 사이: 양끝이 흐려지는 가는 선 + 금빛 마름모 */
+body.nbk[data-nbk-skin="plum"] #chat .mes { position: relative; padding-bottom: 14px !important; margin-bottom: 12px !important;
+    background: linear-gradient(90deg, transparent, rgba(58, 61, 66, .28) 30%, rgba(58, 61, 66, .28) 70%, transparent) center bottom / 100% 1px no-repeat !important; }
+body.nbk[data-nbk-skin="plum"] #chat .mes::before { content: ""; position: absolute; left: 50%; bottom: -3px; width: 6px; height: 6px; margin-left: -3px; background: #a88a4a; transform: rotate(45deg); opacity: .75; }
+body.nbk[data-nbk-skin="plum"] #chat .mes.last_mes { background: none !important; }
+body.nbk[data-nbk-skin="plum"] #chat .mes.last_mes::before { display: none; }
+/* 이름: 자간 넓게, 앞에 붉은 낙관(이름 첫 글자) */
+body.nbk[data-nbk-skin="plum"] #chat .mes .ch_name .name_text { color: var(--nbk-ink) !important; font-family: var(--nbk-font) !important; font-size: 12px !important; font-weight: 600 !important; letter-spacing: .3em; }
+body.nbk[data-nbk-skin="plum"] #chat .mes .ch_name .name_text::before {
+    content: attr(data-nbk-seal); display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; margin-right: 7px; vertical-align: -3px;
+    background: var(--nbk-seal); color: #f3e6cf; font: 700 10px/1 var(--nbk-font); letter-spacing: 0; border-radius: 1px;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); filter: contrast(1.05);
+}
+body.nbk[data-nbk-skin="plum"] #chat .mes[is_user="true"] .ch_name .name_text::before { background: #3b3229; }
+/* 대사는 붉은 먹 */
+body.nbk[data-nbk-skin="plum"] #chat .mes .mes_text q { color: var(--nbk-voice) !important; }
+body.nbk[data-nbk-skin="plum"] #chat .mes[is_user="true"] .mes_text q { color: inherit !important; }
+/* 아래: 띠 없이 종이 위에. 빠른 답장은 금빛 밑줄, 입력칸은 밑줄만 */
+body.nbk[data-nbk-skin="plum"] #form_sheld { background: transparent !important; background-image: none !important; box-shadow: none !important; }
+body.nbk[data-nbk-skin="plum"] #qr--bar .qr--button { background: transparent !important; border: 0 !important; border-bottom: 1px solid var(--nbk-gold) !important; border-radius: 0 !important; color: #3a3d42 !important; letter-spacing: .06em; font-family: var(--nbk-font) !important; box-shadow: none !important; }
+body.nbk[data-nbk-skin="plum"] #qr--bar .qr--buttons { border-color: transparent !important; background: transparent !important; }
+body.nbk[data-nbk-skin="plum"] #send_form #send_textarea { background: rgba(246, 245, 240, .72) !important; border-radius: 0 !important; border-bottom: 1px solid #6a6d72 !important; font-family: var(--nbk-font) !important; }
+/* 일코 모드 연필 */
+body.nbk[data-nbk-skin="plum"] #nbk-pen { background: rgba(246, 245, 240, .9); border: 1px solid var(--nbk-gold); color: #3a3d42; box-shadow: none; }

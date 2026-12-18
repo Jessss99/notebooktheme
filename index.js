@@ -1,4 +1,4 @@
-// 공책 테마 · 미색 줄노트 (실리태번 확장)
+// 테마 모음 (실리태번 확장) · 공책(미색 줄노트) / 매화(한지와 먹)
 // 실리 화면 전체를 미색 줄노트로 바꿔요. 글자 크기·자간·행간·양옆 여백·문단 간격은 확장 설정에서 직접 조절해요.
 import { extension_settings } from '../../../extensions.js';
 import { saveSettingsDebounced, eventSource, event_types } from '../../../../script.js';
@@ -24,6 +24,7 @@ const settings = () => {
     if (s.mute === undefined) s.mute = true;
     if (s.num === undefined) s.num = true;
     if (s.night === undefined) s.night = false;
+    if (!['notebook', 'plum'].includes(s.skin)) s.skin = 'notebook';
     if (s.ilko === undefined) s.ilko = true;
     if (!['serif', 'sans'].includes(s.font)) s.font = 'serif';
     for (const [k, , min, max, , def] of SLIDERS) {
@@ -90,10 +91,12 @@ function apply() {
     b.classList.toggle('nbk', on);
     const flag = (name, v) => (v ? (b.dataset[name] = '1') : delete b.dataset[name]);
     flag('nbkNum', on && s.num);
-    flag('nbkNight', on && s.night);
+    b.dataset.nbkSkin = s.skin;
+    flag('nbkNight', on && s.night && s.skin === 'notebook');
     flag('nbkSans', on && s.font === 'sans');
     flag('nbkIlko', on && s.ilko);
     ilkoParts(on && s.ilko);
+    watchSeals();
     applyTypo();
     watchPlaceholder();
     barColor(on);
@@ -157,6 +160,23 @@ function ilkoParts(on) {
     }
 }
 
+/* 매화 테마: 이름 앞 낙관에 이름 첫 글자를 찍어요 */
+function stampSeals() {
+    document.querySelectorAll('#chat .mes .name_text').forEach((el) => {
+        const ch = [...(el.textContent || '').trim()][0] || '';
+        if (el.dataset.nbkSeal !== ch) el.dataset.nbkSeal = ch;
+    });
+}
+let sealWatch = null;
+function watchSeals() {
+    const chat = document.getElementById('chat');
+    if (!chat || sealWatch) return;
+    let t = 0;
+    sealWatch = new MutationObserver(() => { clearTimeout(t); t = setTimeout(stampSeals, 120); });
+    sealWatch.observe(chat, { childList: true, subtree: true });
+    stampSeals();
+}
+
 const save = () => {
     saveSettingsDebounced();
     apply();
@@ -168,13 +188,14 @@ function settingsPanel() {
     const box = document.createElement('div');
     box.id = 'nbk-settings';
     box.innerHTML = `<div class="inline-drawer">
-        <div class="inline-drawer-toggle inline-drawer-header"><b>공책 테마</b><div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div></div>
+        <div class="inline-drawer-toggle inline-drawer-header"><b>테마 모음</b><div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div></div>
         <div class="inline-drawer-content">
             <label class="checkbox_label"><input type="checkbox" data-k="enabled"><span>켜기</span></label>
+            <div class="nbk-row"><span>테마</span><select class="text_pole" data-k="skin" style="flex:1"><option value="notebook">공책 · 미색 줄노트</option><option value="plum">매화 · 한지와 먹</option></select></div>
             <label class="checkbox_label"><input type="checkbox" data-k="mute"><span>원래 테마 꾸밈 끄기 (실리 테마의 사용자 CSS를 켜 둔 동안만 잠시 꺼요)</span></label>
             <label class="checkbox_label"><input type="checkbox" data-k="num"><span>메시지 번호</span></label>
             <label class="checkbox_label"><input type="checkbox" data-k="ilko"><span>일코 모드 (위 아이콘 접기 · 입력창은 연필로 열기)</span></label>
-            <label class="checkbox_label"><input type="checkbox" data-k="night"><span>밤 노트 (어두운 먹색 공책)</span></label>
+            <label class="checkbox_label"><input type="checkbox" data-k="night"><span>밤 노트 (공책 테마에서만, 어두운 먹색 공책)</span></label>
             <div class="nbk-sub">글자</div>
             <div class="nbk-row"><span>글꼴</span><select class="text_pole" data-k="font" style="flex:1"><option value="serif">명조 (Noto Serif KR)</option><option value="sans">고딕</option></select></div>
             ${TYPO.map(([k, label, min, max, step]) => `<div class="nbk-row"><span>${label}</span><input type="range" data-t="${k}" min="${min}" max="${max}" step="${step}"><output data-o="${k}"></output></div>`).join('')}
@@ -192,6 +213,12 @@ function settingsPanel() {
             save();
         });
     }
+    const skin = box.querySelector('select[data-k="skin"]');
+    skin.value = s.skin;
+    skin.addEventListener('change', () => {
+        settings().skin = skin.value;
+        save();
+    });
     const font = box.querySelector('select[data-k="font"]');
     font.value = s.font;
     font.addEventListener('change', () => {

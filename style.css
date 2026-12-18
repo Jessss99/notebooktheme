@@ -2696,3 +2696,20 @@ body.nbk #qr--bar { justify-content: flex-start !important; overflow-x: auto !im
 body.nbk #qr--bar::-webkit-scrollbar { display: none; }
 body.nbk #qr--bar > .qr--buttons { flex-wrap: nowrap !important; justify-content: flex-start !important; width: max-content !important; min-width: 100%; flex: none !important; }
 body.nbk #qr--bar > .qr--buttons .qr--button { flex: none !important; white-space: nowrap !important; }
+
+/* ══════ 일코 모드 ══════ */
+#nbk-titlebar, #nbk-pen { display: none; }
+body.nbk[data-nbk-ilko] #nbk-titlebar { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; padding: 0 12px; color: var(--nbk-tape-ink); font-size: calc(var(--mainFontSize) * .88); }
+body.nbk[data-nbk-ilko] #nbk-titlebar b { flex: 1; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: .02em; }
+body.nbk[data-nbk-ilko] #nbk-titlebar .nbk-tb-ic { font-size: .85em; opacity: .75; }
+body.nbk[data-nbk-ilko] #nbk-titlebar .nbk-tb-more { padding: 8px 4px 8px 12px; font-size: .9em; opacity: .8; cursor: pointer; }
+/* 접혀 있을 땐 버튼 9개를 숨김 (열린 창은 그대로) */
+body.nbk[data-nbk-ilko]:not(.nbk-menu-open) #top-settings-holder > .drawer > .drawer-toggle { display: none !important; }
+body.nbk[data-nbk-ilko]:not(.nbk-menu-open) #top-settings-holder > .drawer { flex: 0 0 0 !important; min-width: 0 !important; width: 0 !important; }
+body.nbk[data-nbk-ilko]:not(.nbk-menu-open) #nbk-titlebar { flex: 1 1 auto; }
+body.nbk[data-nbk-ilko].nbk-menu-open #nbk-titlebar { flex: none; padding: 0 6px; order: 99; }
+body.nbk[data-nbk-ilko].nbk-menu-open #nbk-titlebar > :not(.nbk-tb-more) { display: none; }
+/* 입력창은 연필을 눌렀을 때만 */
+body.nbk[data-nbk-ilko]:not(.nbk-typing) #form_sheld { display: none !important; }
+body.nbk[data-nbk-ilko]:not(.nbk-typing) #nbk-pen { display: flex; }
+#nbk-pen { position: fixed; z-index: 3000; right: 12px; bottom: auto; /* 실리가 html에 transform을 걸어서 bottom 대신 화면 높이로 */ top: calc(100vh - 38px - env(safe-area-inset-bottom, 0px)); top: calc(100dvh - 38px - env(safe-area-inset-bottom, 0px)); width: 26px; height: 26px; border-radius: 50%; align-items: center; justify-content: center; background: var(--nbk-tape); color: var(--nbk-tape-ink); font-size: 10px; opacity: .78; box-shadow: 0 1px 2px rgba(0,0,0,.15); cursor: pointer; -webkit-tap-highlight-color: transparent; }

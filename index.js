@@ -24,6 +24,7 @@ const settings = () => {
     if (s.mute === undefined) s.mute = true;
     if (s.num === undefined) s.num = true;
     if (s.night === undefined) s.night = false;
+    if (s.ilko === undefined) s.ilko = true;
     if (!['serif', 'sans'].includes(s.font)) s.font = 'serif';
     for (const [k, , min, max, , def] of SLIDERS) {
         const v = Number(s[k]);
@@ -91,6 +92,8 @@ function apply() {
     flag('nbkNum', on && s.num);
     flag('nbkNight', on && s.night);
     flag('nbkSans', on && s.font === 'sans');
+    flag('nbkIlko', on && s.ilko);
+    ilkoParts(on && s.ilko);
     applyTypo();
     watchPlaceholder();
     barColor(on);
@@ -102,6 +105,56 @@ function barColor(on) {
     if (!m) { m = document.createElement('meta'); m.name = 'theme-color'; document.head.append(m); }
     if (m.dataset.nbkOld === undefined) m.dataset.nbkOld = m.content || '';
     m.content = on ? (getComputedStyle(document.body).getPropertyValue('--nbk-tape').trim() || '#7d8893') : m.dataset.nbkOld;
+}
+
+/* ══ 일코 모드 ══
+   위 테이프: 아이콘 9개를 접고 「노트 · 날짜」만. ⋮를 누르면 원래 버튼이 펼쳐져요.
+   입력창: 평소엔 숨기고 오른쪽 아래 작은 연필로 열어요. 보내거나 공책을 누르면 다시 숨어요. 답을 받는 중엔 연필이 ■(멈추기)로. */
+function noteTitle() {
+    const d = new Date();
+    return `노트 · ${d.getMonth() + 1}월 ${d.getDate()}일`;
+}
+function ilkoParts(on) {
+    const holder = document.getElementById('top-settings-holder');
+    let bar = document.getElementById('nbk-titlebar');
+    if (on && holder && !bar) {
+        bar = document.createElement('div');
+        bar.id = 'nbk-titlebar';
+        bar.innerHTML = '<i class="fa-solid fa-book-open nbk-tb-ic"></i><b></b><div class="nbk-tb-more fa-solid fa-ellipsis-vertical" title="메뉴"></div>';
+        holder.prepend(bar);
+        bar.querySelector('.nbk-tb-more').addEventListener('click', (e) => {
+            e.stopPropagation();
+            const open = document.body.classList.toggle('nbk-menu-open');
+            // 접을 때 열려 있던 창도 닫음 (접힌 뒤엔 닫을 버튼이 안 보여서)
+            if (!open) document.querySelectorAll('#top-settings-holder > .drawer').forEach((d) => {
+                if (d.querySelector(':scope > .drawer-content.openDrawer')) d.querySelector(':scope > .drawer-toggle')?.click();
+            });
+        });
+    }
+    if (bar) bar.querySelector('b').textContent = noteTitle();
+    if (!on) document.body.classList.remove('nbk-menu-open', 'nbk-typing');
+
+    let pen = document.getElementById('nbk-pen');
+    if (on && !pen) {
+        pen = document.createElement('div');
+        pen.id = 'nbk-pen';
+        pen.title = '쓰기';
+        pen.innerHTML = '<i class="fa-solid fa-pen"></i>';
+        document.body.append(pen);
+        pen.addEventListener('click', () => {
+            if (document.body.dataset.generating) { document.getElementById('mes_stop')?.click(); return; }
+            document.body.classList.add('nbk-typing');
+            document.getElementById('send_textarea')?.focus();
+        });
+        // 공책(채팅)을 누르면 입력창을 다시 숨김. 쓰던 글은 그대로 남아요
+        document.getElementById('chat')?.addEventListener('pointerdown', () => document.body.classList.remove('nbk-typing'), { passive: true });
+        const hide = () => document.body.classList.remove('nbk-typing');
+        if (event_types.MESSAGE_SENT) eventSource.on(event_types.MESSAGE_SENT, hide);
+        if (event_types.CHAT_CHANGED) eventSource.on(event_types.CHAT_CHANGED, () => { hide(); if (bar) bar.querySelector('b').textContent = noteTitle(); });
+        new MutationObserver(() => {
+            pen.querySelector('i').className = document.body.dataset.generating ? 'fa-solid fa-stop' : 'fa-solid fa-pen';
+        }).observe(document.body, { attributes: true, attributeFilter: ['data-generating'] });
+    }
 }
 
 const save = () => {
@@ -120,6 +173,7 @@ function settingsPanel() {
             <label class="checkbox_label"><input type="checkbox" data-k="enabled"><span>켜기</span></label>
             <label class="checkbox_label"><input type="checkbox" data-k="mute"><span>원래 테마 꾸밈 끄기 (실리 테마의 사용자 CSS를 켜 둔 동안만 잠시 꺼요)</span></label>
             <label class="checkbox_label"><input type="checkbox" data-k="num"><span>메시지 번호</span></label>
+            <label class="checkbox_label"><input type="checkbox" data-k="ilko"><span>일코 모드 (위 아이콘 접기 · 입력창은 연필로 열기)</span></label>
             <label class="checkbox_label"><input type="checkbox" data-k="night"><span>밤 노트 (어두운 먹색 공책)</span></label>
             <div class="nbk-sub">글자</div>
             <div class="nbk-row"><span>글꼴</span><select class="text_pole" data-k="font" style="flex:1"><option value="serif">명조 (Noto Serif KR)</option><option value="sans">고딕</option></select></div>
